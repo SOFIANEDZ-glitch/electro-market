@@ -120,16 +120,15 @@ const initialProducts: Product[] = [
 ];
 
 const categories = [
-  { name: 'إلكترونيات وهواتف', image: 'https://cdn.phototourl.com/free/2026-09-18-d11ae186-aa4f-49d5-a22e-7ee9bb56b966.jpg' },
-  { name: 'أجهزة كهرو منزلية كبرى', image: 'https://cdn.phototourl.com/free/2026-09-18-77e8299e-3f89-4bf0-82c0-8c26e998c63e.jpg' },
-  { name: 'أجهزة كهرو منزلية صغرى', image: 'https://cdn.phototourl.com/free/2026-09-18-d896d2da-3287-4da5-9dad-06365ba9d758.jpg' },
-  { name: 'العناية الشخصية والجمال', image: 'https://cdn.phototourl.com/free/2026-09-18-f937403b-0249-4ac3-9d1a-30b6cbe5394a.jpg' },
-  { name: 'منتجات أخرى', image: 'https://cdn.phototourl.com/member/2026-09-19-f98df957-d660-4cea-a2de-9bc403d59787.jpg' },
-  { name: 'عروض خاصة', image: 'https://cdn.phototourl.com/member/2026-09-19-7a503537-87f4-44f6-a473-dbb7b082728f.jpg' },
+  { name: 'إلكترونيات وهواتف', image: '/categories/electronics.jpg' },
+  { name: 'أجهزة كهرو منزلية كبرى', image: '/categories/large-appliances.jpg' },
+  { name: 'أجهزة كهرو منزلية صغرى', image: '/categories/small-appliances.jpg' },
+  { name: 'العناية الشخصية والجمال', image: '/categories/beauty.jpg' },
+  { name: 'منتجات أخرى', image: '/categories/others.jpg' },
+  { name: 'عروض خاصة', image: '/categories/offers.jpg' },
 ];
 
-const staticCategory = { name: 'الكل', image: 'https://cdn.phototourl.com/member/2026-09-19-789e2116-c45a-4bfc-9311-7008b2801342.jpg' };
-
+const staticCategory = { name: 'الكل', image: '/categories/all.jpg' };
 const translations: Record<string, Record<string, string>> = {
   ar: {
     subtitle: 'منصة التسويق بالعمولة والتجارة الإلكترونية الأولى في الجزائر 🇩🇿',
