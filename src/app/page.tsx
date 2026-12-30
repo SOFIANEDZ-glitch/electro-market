@@ -121,14 +121,14 @@ const initialProducts: Product[] = [
 
 const categories = [
   { name: 'إلكترونيات وهواتف', image: '/categories/electronics.jpg' },
-  { name: 'أجهزة كهرو منزلية كبرى', image: '/categories/large-appliances.jpg' },
-  { name: 'أجهزة كهرو منزلية صغرى', image: '/categories/small-appliances.jpg' },
-  { name: 'العناية الشخصية والجمال', image: '/categories/beauty.jpg' },
-  { name: 'منتجات أخرى', image: '/categories/others.jpg' },
-  { name: 'عروض خاصة', image: '/categories/offers.jpg' },
+  { name: 'أجهزة كهرو منزلية كبرى', image: '/categories/large-appliances.jpg.jpeg' },
+  { name: 'أجهزة كهرو منزلية صغرى', image: '/categories/small-appliances.jpg.jpeg' },
+  { name: 'العناية الشخصية والجمال', image: '/categories/beauty.jpg.jpeg' },
+  { name: 'منتجات أخرى', image: '/categories/others.jpg.jpeg' },
+  { name: 'عروض خاصة', image: '/categories/offers.jpg.jpeg' },
 ];
 
-const staticCategory = { name: 'الكل', image: '/categories/all.jpg' };
+const staticCategory = { name: 'الكل', image: '/categories/all.jpg.jpeg' };
 const translations: Record<string, Record<string, string>> = {
   ar: {
     subtitle: 'منصة التسويق بالعمولة والتجارة الإلكترونية الأولى في الجزائر 🇩🇿',
