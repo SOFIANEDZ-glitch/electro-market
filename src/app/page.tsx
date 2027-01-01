@@ -227,6 +227,63 @@ export default function Sawa9lyClone() {
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [showDashboard, setShowDashboard] = useState(false);
+  const [authRole, setAuthRole] = useState<'guest' | 'marketer' | 'owner'>('guest');
+
+// عند فتح الموقع: تحقق من الجلسة على الخادم
+useEffect(() => {
+  fetch('/api/auth/me')
+    .then(r => (r.ok ? r.json() : null))
+    .then(data => {
+      if (data?.authenticated && data.role === 'owner') {
+        setAuthRole('owner');
+      }
+    })
+    .catch(() => {});
+}, []);
+
+// دالة تسجيل الدخول (تُربط بزر "تسجيل دخول" في النافذة)
+const handleLoginSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  const res = await fetch('/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: loginEmail, password: loginPassword }),
+  });
+
+  if (res.ok) {
+    const data = await res.json();
+    if (data.role === 'owner') {
+      setAuthRole('owner');
+      setShowAuthModal(false);
+      setShowDashboard(true);
+      setLoginPassword('');
+      return;
+    }
+  }
+
+  // إذا لم يكن مالكاً: تحقق من حساب المسوّق (مؤقتاً إلى حين ربط Supabase)
+  const foundMarketer = marketersList.find(
+    m => m.email.toLowerCase() === loginEmail.trim().toLowerCase() && m.code === loginPassword.trim()
+  );
+  if (foundMarketer) {
+    setMarketer(foundMarketer);
+    localStorage.setItem('electro_marketer', JSON.stringify(foundMarketer));
+    setAuthRole('marketer');
+    setShowAuthModal(false);
+    setLoginPassword('');
+  } else {
+    alert('البريد الإلكتروني أو كلمة المرور غير صحيحة');
+  }
+};
+
+// دالة تسجيل الخروج
+const handleLogout = async () => {
+  await fetch('/api/auth/me', { method: 'DELETE' });
+  setAuthRole('guest');
+  setShowDashboard(false);
+  setMarketer(null);
+  localStorage.removeItem('electro_marketer');
+};
  
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [selectedCategory, setSelectedCategory] = useState('الكل');
